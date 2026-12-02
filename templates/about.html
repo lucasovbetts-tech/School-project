@@ -3,11 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>About | Costa Coffee</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
 </head>
 <body>
     {% include "_header.html" %}
-    <p>about</p>
+
+    <main class="page">
+        <section class="panel">
+            <h1>About Costa</h1>
+            <p>
+                Costa Coffee was started in London in 1971 by two Italian brothers, Sergio and
+                Bruno Costa. They began by roasting coffee and selling it to cafés and caterers,
+                before opening their first coffee shop on Vauxhall Bridge Road in 1978.
+            </p>
+            <p>
+                Since then Costa has grown into one of the biggest coffee shop chains in the UK,
+                with thousands of stores across the country and more around the world.
+            </p>
+        </section>
+
+        <h2 class="section-title">Our story</h2>
+        <section class="timeline">
+            <div class="timeline-item">
+                <span class="year">1971</span>
+                <p>Sergio and Bruno Costa start roasting coffee in London.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">1978</span>
+                <p>The first Costa coffee shop opens on Vauxhall Bridge Road.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">1995</span>
+                <p>Costa is bought by Whitbread and starts expanding quickly across the UK.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">2019</span>
+                <p>Costa becomes part of The Coca-Cola Company.</p>
+            </div>
+        </section>
+
+        <h2 class="section-title">What makes Costa special</h2>
+        <section class="cards">
+            <div class="card">
+                <h3>Slow Roasted</h3>
+                <p>Costa's signature blend is slow roasted to give a smooth, rich taste.</p>
+            </div>
+            <div class="card">
+                <h3>Everywhere</h3>
+                <p>You can find Costa on high streets, in train stations and at motorway services.</p>
+            </div>
+            <div class="card">
+                <h3>Rewards</h3>
+                <p>The Costa app lets customers collect points and earn free drinks.</p>
+            </div>
+        </section>
+    </main>
+
+    {% include "_footer.html" %}
 </body>
 </html>

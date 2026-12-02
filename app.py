@@ -29,8 +29,10 @@ def home():
 def about():
     return render_template('about.html')
 
-@app.route('/contact')
+@app.route('/contact', methods=['GET', 'POST'])
 def contact():
+    if request.method == 'POST':
+        return render_template('contact.html', sent=True)
     return render_template('contact.html')
 
 @app.route('/logIn', methods=['GET', 'POST'])

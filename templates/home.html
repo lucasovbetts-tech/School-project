@@ -3,17 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Home | Costa Coffee</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
 </head>
 <body>
     {% include "_header.html" %}
 
-    <div class="home-about-section">
-        <img id="costaImg" src="static/CostaStoreImg.jpg"></img>
-        <p id="abtCosta">
-            Costa Coffee is a popular coffee shop brand that was founded in London in 1971. It offers a wide range of hot and cold drinks, including coffees, teas and hot chocolates, as well as sandwiches, cakes and other snacks. The Costa app allows customers to browse the menu, order drinks, collect loyalty points and find their nearest store. It aims to make buying coffee quicker, easier and more convenient for customers.
-        </p>
-    </div>
+    <main class="page">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Welcome to Costa Coffee</h1>
+                <p>
+                    Costa Coffee is a popular coffee shop brand that was founded in London in 1971.
+                    It offers a wide range of hot and cold drinks, including coffees, teas and hot
+                    chocolates, as well as sandwiches, cakes and other snacks.
+                </p>
+                <a class="btn" href="{{ url_for('about') }}">Find out more</a>
+            </div>
+            <img class="hero-img" src="{{ url_for('static', filename='CostaStoreImg.jpg') }}" alt="A Costa Coffee store">
+        </section>
+
+        <h2 class="section-title">What we offer</h2>
+        <section class="cards">
+            <div class="card">
+                <h3>Hot Drinks</h3>
+                <p>Lattes, cappuccinos, flat whites, americanos, teas and hot chocolates.</p>
+            </div>
+            <div class="card">
+                <h3>Cold Drinks</h3>
+                <p>Iced coffees, frappés and fruit coolers for warmer days.</p>
+            </div>
+            <div class="card">
+                <h3>Food</h3>
+                <p>Sandwiches, toasties, cakes and pastries to go with your drink.</p>
+            </div>
+            <div class="card">
+                <h3>The Costa App</h3>
+                <p>Browse the menu, order ahead, collect loyalty points and find your nearest store.</p>
+            </div>
+        </section>
+    </main>
+
+    {% include "_footer.html" %}
 </body>
 </html>

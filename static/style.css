@@ -1,6 +1,12 @@
-body{
+/* Shared styles used on every page */
+
+body {
     background: #730723;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #fff8f0;
 }
+
+/* ---------- Header / nav ---------- */
 
 .site-header {
     background-color: #500519;
@@ -37,70 +43,93 @@ body{
     width: 60px;
 }
 
-#abtCosta{
-    width: 100%;
-    max-width: 25rem;
-    font-size: larger;
+/* ---------- Page layout ---------- */
+
+.page {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
 }
 
-.home-about-section{
-    display: flex;
-    gap: 20px;
+h1 {
+    margin-top: 0;
+    font-size: 2.4rem;
 }
 
-#costaImg{
-    padding: 20px;
+.section-title {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.6rem;
+    border-left: 5px solid #fff8f0;
+    padding-left: 0.75rem;
 }
 
-.logIn-details{
-    display: flex;
-    flex-direction: column;
-    width: min(90%, 24rem);
-    box-sizing: border-box;
-    margin: auto;
+.panel {
     padding: 2rem;
     background-color: #500519;
-    border: 1px solid #a85870;
     border-radius: 16px;
 }
 
-.logInBtns{
-    margin-top: 1rem;
-    width: 100%;
-    padding: 0.85rem 1rem;
+.panel p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
     color: #500519;
     background-color: #fff8f0;
-    border: 1px solid #d6a7b3;
-    border-radius: 8px;
-}
-
-.logInBtns:hover{
-    cursor: grab;
-}
-
-.logInBtns:active{
-    cursor: grabbing;
-    translate: 3px -3px;
-}
-
-.login-page {
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100vh - 12px);
-}
-
-.logIn-details input {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 0.85rem 1rem;
-    color: #500519;
-    background-color: #fff8f0;
-    border: 1px solid #d6a7b3;
+    border: none;
     border-radius: 8px;
     font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-.logIn-details input:focus {
-    outline: 3px solid #d6a7b3;
-    outline-offset: 2px;
+.btn:hover {
+    background-color: #f1d9df;
+}
+
+/* ---------- Cards (home + about) ---------- */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    padding: 1.25rem;
+    background-color: #500519;
+    border: 1px solid #a85870;
+    border-radius: 12px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.card p {
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    margin-top: 3rem;
+    padding: 1rem;
+    text-align: center;
+    background-color: #500519;
+    border-radius: 12px;
+}
+
+.site-footer p {
+    margin: 0;
 }
