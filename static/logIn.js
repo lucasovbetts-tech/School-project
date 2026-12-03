@@ -7,8 +7,6 @@ if (toggleBtn && passwordInput) {
         const isHidden = passwordInput.type === "password";
 
         passwordInput.type = isHidden ? "text" : "password";
-        // the "showing" class makes CSS draw the line through the eye
         toggleBtn.classList.toggle("showing", isHidden);
-        toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
     });
 }
