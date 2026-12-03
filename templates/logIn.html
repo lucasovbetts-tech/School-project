@@ -9,18 +9,62 @@
 </head>
 <body class="login-page">
     {% include "_header.html" %}
-    <form class="logIn-details" method="post" action="{{ url_for('logIn') }}">
+    {% if signed_in %}
+    <!-- Shown when someone who is already logged in opens the log in page -->
+    <div class="logIn-details">
+        <h1 class="logIn-title">Log In</h1>
+        <p class="signed-in-text">
+            You're signed in as <strong>{{ session.get('username') }}</strong>.
+        </p>
+        <a class="logInBtns" href="{{ url_for('logout') }}">Log out</a>
+    </div>
+    {% elif must_log_out %}
+    <!-- Shown when someone who is already logged in tries to register -->
+    <div class="logIn-details">
+        <h1 class="logIn-title">Create Account</h1>
+        <p class="logIn-error">
+            You're logged in as <strong>{{ session.get('username') }}</strong>.
+            Log out first to create a new account.
+        </p>
+        <a class="logInBtns" href="{{ url_for('logout') }}">Log out</a>
+    </div>
+    {% else %}
+    <form class="logIn-details" method="post"
+          action="{{ url_for('register') if show_register else url_for('logIn') }}">
+        <h1 class="logIn-title">{{ 'Create Account' if show_register else 'Log In' }}</h1>
         {% if error %}
-            <p role="alert" style="color: white;">{{ error }}</p>
+            <p role="alert" class="logIn-error">{{ error }}</p>
         {% endif %}
-        <label for="username" style="color: white; font-size: larger;">Username</label>
+        <label for="username">Username</label>
         <input type="text" placeholder="Enter Username" id="username" name="username"
                value="{{ request.form.get('username', '') }}" autocomplete="username" required>
-        <label for="password" style="color: white; font-size: larger;">Password</label>
-        <input type="password" placeholder="Enter Password" id="password" name="password"
-               autocomplete="current-password" required>
-        <button type="submit" class="logInBtns" id="logInSubmitBtn">Submit LogIn details</button>
-        <button class="logInBtns" id="registerAccBtn">Register</button>
+        <label for="password">Password</label>
+        <div class="password-wrap">
+            <input type="password" placeholder="Enter Password" id="password" name="password"
+                   autocomplete="{{ 'new-password' if show_register else 'current-password' }}" required>
+            <button type="button" class="eye-btn" id="togglePassword" aria-label="Show password">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <!-- line through the eye: only shown while the password is visible -->
+                    <line class="eye-slash" x1="3" y1="3" x2="21" y2="21"/>
+                </svg>
+            </button>
+        </div>
+        <button type="submit" class="logInBtns" id="logInSubmitBtn">
+            {{ 'Register' if show_register else 'Log In' }}
+        </button>
+        {% if show_register %}
+            <p class="switch-text">Already have an account?
+                <a href="{{ url_for('logIn') }}" id="registerAccBtn">Log in</a></p>
+        {% else %}
+            <p class="switch-text">Don't have an account?
+                <a href="{{ url_for('register') }}" id="registerAccBtn">Register</a></p>
+        {% endif %}
     </form>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='logIn.js') }}"></script>
 </body>
 </html>

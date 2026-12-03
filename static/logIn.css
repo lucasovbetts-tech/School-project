@@ -18,6 +18,48 @@
     border-radius: 16px;
 }
 
+.logIn-title {
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.logIn-details label {
+    margin: 0.75rem 0 0.35rem;
+    font-weight: bold;
+}
+
+.logIn-error {
+    margin: 0 0 0.5rem;
+    padding: 0.6rem 0.8rem;
+    background-color: #8a1c38;
+    border-radius: 8px;
+}
+
+.signed-in-text {
+    margin: 0;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+/* "Don't have an account? Register" text link */
+.switch-text {
+    margin: 1.25rem 0 0;
+    font-size: 0.9rem;
+    text-align: center;
+    color: #d6a7b3;
+}
+
+#registerAccBtn {
+    color: #fff8f0;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#registerAccBtn:hover {
+    text-decoration: underline;
+}
+
 .logIn-details input {
     box-sizing: border-box;
     width: 100%;
@@ -34,18 +76,61 @@
     outline-offset: 2px;
 }
 
+/* Password box with the eye button inside it */
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 3rem; /* room for the eye */
+}
+
+.eye-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.6rem;
+    transform: translateY(-50%);
+    display: flex;
+    padding: 0.25rem;
+    color: #500519;
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.eye-btn:hover {
+    opacity: 1;
+}
+
+/* Line through the eye: hidden by default, shown when JS adds .showing */
+.eye-slash {
+    display: none;
+}
+
+.eye-btn.showing .eye-slash {
+    display: inline;
+}
+
 .logInBtns {
-    margin-top: 1rem;
+    display: block;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 1.5rem;
     width: 100%;
     padding: 0.85rem 1rem;
     color: #500519;
     background-color: #fff8f0;
     border: 1px solid #d6a7b3;
     border-radius: 8px;
+    font: inherit;
+    font-weight: bold;
 }
 
 .logInBtns:hover {
     cursor: grab;
+    background-color: #f1d9df;
 }
 
 .logInBtns:active {

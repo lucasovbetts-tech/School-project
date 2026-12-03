@@ -1,8 +1,13 @@
-from flask import Flask, render_template, request, redirect, url_for
+import os
+from flask import Flask, render_template, request, redirect, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
+
+# Needed for sessions (remembering who is logged in).
+# For a real site, set the SECRET_KEY environment variable to a long random string.
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-only-change-me')
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///user.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
@@ -37,6 +42,10 @@ def contact():
 
 @app.route('/logIn', methods=['GET', 'POST'])
 def logIn():
+    # Already logged in: show who you're signed in as, with a log out button.
+    if 'user_id' in session:
+        return render_template('logIn.html', signed_in=True)
+
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
         password = request.form.get('password', '')
@@ -45,12 +54,18 @@ def logIn():
         if user is None or not user.check_password(password):
             return render_template('logIn.html', error='Incorrect username or password.'), 401
 
+        session['user_id'] = user.id
+        session['username'] = user.username
         return redirect(url_for('home'))
 
     return render_template('logIn.html')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
+    # You have to log out before you can make a new account.
+    if 'user_id' in session:
+        return render_template('logIn.html', show_register=True, must_log_out=True), 403
+
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
         password = request.form.get('password', '')
@@ -63,6 +78,11 @@ def register():
         db.session.commit()
         return redirect(url_for('logIn'))
     return render_template('logIn.html', show_register=True)
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('home'))
 
 
 if __name__ == '__main__':
